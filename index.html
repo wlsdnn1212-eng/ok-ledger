@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OK — a two-letter ledger</title>
+<meta name="description" content="OK — a two-letter ledger. An interactive reading in six entries. New Media Writing Prize 2026–27 entry by Jinwoo Ok.">
+<style>
+  :root{
+    --paper:#f3eee2; --paper2:#eae3d3; --ink:#1c1a16; --soft:#5c574c;
+    --rule:#c9bfa8; --red:#9d2d22; --red-soft:#b7554b; --gold:#8a6a2f;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans: "Helvetica Neue",Arial,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    background-image:radial-gradient(1200px 600px at 20% -10%, #fbf8f0 0%, rgba(251,248,240,0) 60%),
+                     repeating-linear-gradient(0deg, rgba(0,0,0,0.012) 0 1px, rgba(0,0,0,0) 1px 4px);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-size:19px; line-height:1.6;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:18px 22px 80px}
+  header.rail{
+    display:flex;align-items:center;justify-content:space-between;
+    font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--soft);border-bottom:1px solid var(--rule);padding:8px 0 10px;margin-bottom:28px;
+    position:sticky;top:0;background:linear-gradient(var(--paper) 86%, rgba(243,238,226,0));
+    z-index:5;
+  }
+  header.rail .brand{font-weight:700;color:var(--ink);letter-spacing:.28em}
+  .rail .mid{flex:1;text-align:center;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  button{font:inherit;color:inherit}
+  .ghost{
+    font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    background:none;border:1px solid var(--rule);border-radius:999px;padding:5px 11px;cursor:pointer;color:var(--soft)
+  }
+  .ghost:hover{border-color:var(--ink);color:var(--ink)}
+  .ghost:focus-visible, .opt:focus-visible, .btn:focus-visible, input:focus-visible, a:focus-visible, .chip:focus-visible{
+    outline:3px solid #2e6da4; outline-offset:2px;
+  }
+  /* ---------- cover ---------- */
+  #cover{padding:26px 0 10px}
+  .kicker{font-family:var(--sans);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin-bottom:22px}
+  h1.big{
+    font-weight:400;font-size:clamp(88px,22vw,190px);line-height:.82;letter-spacing:.02em;margin:0 0 8px 0;
+    display:flex;gap:.04em;align-items:baseline;
+  }
+  h1.big .o{display:inline-block;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+  h1.big .k{display:inline-block;transition:transform .9s cubic-bezier(.2,.8,.2,1); color:var(--red)}
+  h1.big.meet .k{transform:translateX(-.09em)}
+  .title-sub{font-size:clamp(20px,3.4vw,28px);font-style:italic;color:var(--soft);margin:0 0 30px 4px}
+  .intro p{max-width:60ch}
+  .lede::first-letter{font-size:3.1em;float:left;line-height:.85;padding:4px 8px 0 0;color:var(--red)}
+  .btn{
+    display:inline-block;margin-top:26px;background:var(--ink);color:var(--paper);border:0;
+    font-family:var(--sans);font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+    padding:14px 26px;border-radius:2px;cursor:pointer;
+  }
+  .btn:hover{background:var(--red)}
+  .btn.plain{background:none;color:var(--ink);border:1px solid var(--ink)}
+  .btn.plain:hover{background:none;color:var(--red);border-color:var(--red)}
+  .how{font-family:var(--sans);font-size:12px;color:var(--soft);letter-spacing:.04em;margin-top:16px;line-height:1.6}
+  /* ---------- entry ---------- */
+  #entry{display:none}
+  .place{font-family:var(--sans);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+  h2.entrytitle{font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0 0 18px 0}
+  .scene{font-size:clamp(20px,2.6vw,23px);line-height:1.65;max-width:62ch;margin-bottom:8px}
+  .okw{
+    font-weight:700;letter-spacing:.06em;border-bottom:2px solid var(--red);padding:0 2px;white-space:nowrap;
+    cursor:pointer;background:none;border-top:0;border-left:0;border-right:0;font-size:1em;font-family:inherit;
+  }
+  .okw:hover{background:rgba(157,45,34,.08)}
+  .variants{font-family:var(--sans);font-size:12px;color:var(--soft);letter-spacing:.04em;margin:4px 0 26px}
+  .variants .chip{background:none;border:1px dashed var(--rule);border-radius:999px;padding:3px 10px;margin:0 4px 4px 0;cursor:pointer;color:var(--soft);font-size:12px}
+  .variants .chip:hover{color:var(--ink);border-color:var(--ink)}
+  .ask{font-style:italic;color:var(--ink);margin:0 0 12px;font-size:20px}
+  .opts{display:grid;gap:10px;max-width:64ch}
+  .opt{
+    text-align:left;background:linear-gradient(0deg, rgba(0,0,0,.02), rgba(0,0,0,.02));
+    border:1px solid var(--rule);border-radius:2px;padding:14px 16px;cursor:pointer;font-size:19px;line-height:1.45;
+    transition:border-color .15s, background .15s, transform .15s;
+  }
+  .opt:hover{border-color:var(--ink);background:var(--paper2);transform:translateX(2px)}
+  .opt .num{font-family:var(--sans);font-size:11px;letter-spacing:.14em;color:var(--soft);margin-right:10px}
+  /* ---------- margin note ---------- */
+  #note{display:none;margin-top:26px;border-top:1px solid var(--rule);padding-top:18px;max-width:62ch}
+  .stamp{
+    display:inline-block;border:2px solid var(--red);color:var(--red);font-family:var(--sans);
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:4px 10px;border-radius:2px;
+    transform:rotate(-2.4deg); margin-bottom:10px;
+  }
+  .after{font-size:20px;line-height:1.6;margin:0 0 4px}
+  .chosen{font-family:var(--sans);font-size:12px;color:var(--soft);letter-spacing:.03em;margin:12px 0 0}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px}
+  /* ---------- ledger ---------- */
+  #ledger{display:none}
+  .ledger h2{font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0 0 6px}
+  .ledger .sub{font-style:italic;color:var(--soft);margin:0 0 22px}
+  table.led{width:100%;border-collapse:collapse;font-size:17px;margin:6px 0 22px}
+  table.led th{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);text-align:left;font-weight:400;border-bottom:1px solid var(--rule);padding:6px 8px 6px 0}
+  table.led td{border-bottom:1px solid var(--rule);padding:9px 8px 9px 0;vertical-align:top}
+  table.led td.t{font-weight:700;white-space:nowrap}
+  .tally{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--sans);font-size:12px;letter-spacing:.08em;color:var(--soft);margin:0 0 22px}
+  .tally b{display:block;font-family:var(--serif);font-size:28px;color:var(--ink);letter-spacing:0}
+  .archetype{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:6px 0 8px}
+  .archetype .name{color:var(--red)}
+  .reading{max-width:62ch}
+  .askword{margin-top:30px;border-top:1px solid var(--rule);padding-top:20px}
+  .askword label{display:block;font-style:italic;margin-bottom:8px;font-size:20px}
+  .askword input{
+    font-family:var(--serif);font-size:24px;padding:6px 10px;border:0;border-bottom:2px solid var(--ink);
+    background:transparent;color:var(--ink);width:min(320px,80%);
+  }
+  .closing{margin-top:22px;font-size:21px;max-width:62ch;min-height:2em}
+  .closing .word{color:var(--red);font-weight:700}
+  .share{margin-top:22px;font-family:var(--sans);font-size:12px;color:var(--soft);word-break:break-all}
+  .share code{font-size:12px;color:var(--ink)}
+  footer.credit{margin-top:46px;border-top:1px solid var(--rule);padding-top:14px;font-family:var(--sans);font-size:12px;color:var(--soft);line-height:1.7}
+  footer.credit a{color:var(--soft)}
+  .fade{animation:fade .55s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important}
+  }
+  @media (max-width:520px){
+    body{font-size:18px}
+    .wrap{padding:12px 16px 70px}
+    .opt{font-size:18px}
+  }
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="rail" aria-label="Ledger status">
+  <span class="brand">O·K</span>
+  <span class="mid" id="railMid">a two-letter ledger</span>
+  <span style="display:flex;gap:8px;align-items:center">
+    <button class="ghost" id="soundBtn" aria-pressed="false" title="Turn the stamp sound on or off">sound: off</button>
+    <button class="ghost" id="startOver" style="display:none" title="Begin the ledger again">start again</button>
+  </span>
+</header>
+
+<div id="live" class="sr" aria-live="polite"></div>
+
+<!-- ================= COVER ================= -->
+<section id="cover">
+  <div class="kicker">An interactive reading in six entries</div>
+  <h1 class="big" aria-label="OK"><span class="o">O</span><span class="k">K</span></h1>
+  <p class="title-sub">a two-letter ledger</p>
+  <div class="intro">
+    <p class="lede">OK. Two letters — a circle and a fork. English claims it; every language has taken it. I grew up hearing it in Korean mouths, 오케이, said while nodding at something already decided. It is the smallest yes we allow each other, and the politest way to say nothing at all.</p>
+    <p>Tonight you will keep a ledger. In each entry somebody says <em>OK</em>. You will decide what it meant. I will write down what you decided — and at the end the ledger will tell you what kind of reader you are.</p>
+  </div>
+  <button class="btn" id="beginBtn">Open the ledger →</button>
+  <p class="how">Six short entries · about five minutes · choose with the mouse, the keyboard (1–3), or a thumb.<br>
+  A plain-text version is in the repository’s <code>plaintext.md</code>. Sound is off until you turn it on.</p>
+</section>
+
+<!-- ================= ENTRY ================= -->
+<section id="entry" aria-labelledby="eTitle">
+  <div class="place" id="ePlace"></div>
+  <h2 class="entrytitle" id="eTitle"></h2>
+  <p class="scene" id="eScene"></p>
+  <div class="variants" id="eVariants"></div>
+  <p class="ask" id="eAsk"></p>
+  <div class="opts" id="eOpts" role="group" aria-labelledby="eAsk"></div>
+
+  <div id="note">
+    <span class="stamp" id="nTag"></span>
+    <p class="after" id="nAfter"></p>
+    <p class="chosen" id="nChosen"></p>
+    <div class="row">
+      <button class="btn" id="nextBtn">Next entry →</button>
+      <button class="ghost" id="undoBtn">change my reading</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LEDGER ================= -->
+<section id="ledger" class="ledger" aria-labelledby="lTitle">
+  <div class="place">The ledger</div>
+  <h2 id="lTitle">Six times, you decided what OK meant.</h2>
+  <p class="sub" id="lSub"></p>
+  <table class="led" aria-label="Your six readings">
+    <thead><tr><th>Entry</th><th>You heard</th><th>You read it as</th></tr></thead>
+    <tbody id="lBody"></tbody>
+  </table>
+  <div class="tally" id="lTally"></div>
+  <div class="archetype" id="lType"></div>
+  <p class="reading" id="lReading"></p>
+
+  <div class="askword">
+    <label for="myword">Now the other side. Type the word <em>you</em> say when you don’t mean yes.</label>
+    <input id="myword" maxlength="24" autocomplete="off" spellcheck="false" placeholder="type it here">
+  </div>
+  <p class="closing" id="lClosing" aria-live="polite"></p>
+  <div class="share" id="lShare"></div>
+  <div class="row">
+    <button class="btn plain" id="copyBtn" style="display:none">Copy this ledger’s link</button>
+    <button class="btn plain" id="againBtn">Keep a new ledger</button>
+  </div>
+  <footer class="credit" id="credit">
+    <strong>OK — a two-letter ledger</strong> · written and designed by Jinwoo Ok, Seoul, 2026.<br>
+    Made as a single, self-contained web page: no tracking, no libraries, nothing loaded from elsewhere. Written with an AI writing assistant used as a co-creative platform (concept, structure, design, code and text directed and revised by the author).<br>
+    The stamp sound is synthesised in your browser. A plain-text edition of the six entries is in <code>plaintext.md</code>.
+  </footer>
+</section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var ENTRIES = [
+    {
+      id:"haircut", place:"Entry 1 · Seoul, 1996", title:"The Haircut",
+      scene:{a:"My mother holds a mirror behind my head and asks how it looks. I am nine; the barber has taken too much from the left side. I say ", w:"오케이", b:". In the mirror my ears stand out like two questions. She says, 오케이? — and turns my chin toward the light."},
+      variants:["OK","오케이","d’accord","はい","好的"],
+      ask:"What did my OK mean?",
+      opts:[
+        {label:"Yes. It’s fine.", tag:"A SMALL YES", kind:"yes",
+         after:"It was not fine. You know this because you have said it too — in a chair, to a mirror, to somebody holding scissors."},
+        {label:"Don’t be upset. I can live with it.", tag:"THE SWALLOWED YES", kind:"kind",
+         after:"A yes with a bruise on it. You looked at her face, and then at the hair, and paid for the haircut twice."},
+        {label:"Please stop asking me.", tag:"A DOOR, CLOSED SOFTLY", kind:"door",
+         after:"The question was the second haircut. You were refusing the second haircut."}
+      ]
+    },
+    {
+      id:"theatre", place:"Entry 2 · A hospital, any city", title:"Before the Anaesthetic",
+      scene:{a:"A surgeon lifts her mask just before the anaesthetic. She tells a woman in her eighties that everything is ready and that her son is in the corridor. The woman says ", w:"OK, dear", b:". Her hand finds the rail."},
+      variants:["OK, dear","그래","entendu","はい","好"],
+      ask:"What did her OK mean?",
+      opts:[
+        {label:"I heard you, and I am ready.", tag:"A HAND ON A HAND", kind:"yes",
+         after:"Consent is not a signature here; it is two letters, said out loud, in a voice that is not afraid enough."},
+        {label:"I’m frightened, but I won’t make you carry it.", tag:"THE SPARED OTHER", kind:"kind",
+         after:"She spent her OK to keep the surgeon’s hands steady. Half of the heroism in hospitals is spoken in two syllables."},
+        {label:"Let’s get this over with.", tag:"A DOOR", kind:"door",
+         after:"Not a door any more — just the sound of one closing, because the alternative is worse."}
+      ]
+    },
+    {
+      id:"translator", place:"Entry 3 · Geneva, a glass booth", title:"Two Seconds",
+      scene:{a:"A translator sits behind glass at a conference on climate finance. A delegate from Kiribati says <em>talofa</em>; then, when the phrase “we will adapt” is put to him, he says ", w:"OK", b:". She has two seconds. On her lips the word is still OK. In her head: three possibilities."},
+      variants:["OK","d’accord","오케이","好的","はい"],
+      ask:"What did the delegate’s OK mean, in the two seconds she had?",
+      opts:[
+        {label:"We accept the plan.", tag:"A VERDICT", kind:"yes",
+         after:"She writes “agreed”. She will think about it for years — how a word can be a shrug or a verdict, and how two seconds cannot tell."},
+        {label:"We are tired of explaining.", tag:"THE FATIGUED YES", kind:"kind",
+         after:"She leaves it as OK, and adds, in her own small note: “— said quietly.” Some translations are a leaning forward, not a word."},
+        {label:"Nothing. It is just what people say when the microphone is on.", tag:"A DOOR", kind:"door",
+         after:"The most dangerous OK is the one spoken to get past a sentence. She writes it down as it is, which is the only honest thing to do — and the most unfair."}
+      ]
+    },
+    {
+      id:"text", place:"Entry 4 · A phone, 2:14 a.m.", title:"Lowercase",
+      scene:{a:"You send a long message to somebody you love. It is not a good message; it says too much, in the wrong order. You send it anyway. At 2:14 a.m. three dots appear. Then they stop. A minute later, one word arrives: ", w:"ok", b:"."},
+      variants:["ok","응","d’accord","うん","嗯"],
+      ask:"What did their “ok” mean?",
+      opts:[
+        {label:"I’ve read it, and I’m not angry.", tag:"A HAND HELD UP", kind:"kind",
+         after:"Lowercase, no full stop — the online language for a hand at the end of the bed, held up: still here."},
+        {label:"I’m not ready to answer.", tag:"A COAT ON A CHAIR", kind:"door",
+         after:"It isn’t a promise. It is a way of not leaving yet."},
+        {label:"I’m hurt, and I don’t want to say so by phone.", tag:"A MIRROR", kind:"mirror",
+         after:"You read that in it because you would have sent it. That is how OK works: a mirror with no silver in the back. All the meaning comes from your own face."}
+      ]
+    },
+    {
+      id:"stamp", place:"Entry 5 · An airport counter, end of a shift", title:"The Stamp",
+      scene:{a:"A clerk behind glass, at the end of a shift, stamps a form that has taken you four hours to fill in. He says ", w:"OK", b:" without looking up. The stamp lands on the paper with a sound like a small door."},
+      variants:["OK","네","voilà","はい","好"],
+      ask:"What did the clerk’s OK mean?",
+      opts:[
+        {label:"You may go.", tag:"A SMALL YES", kind:"yes",
+         after:"A yes that cost you nothing to receive. The word is the whole point: one syllable between a long wait and a flight."},
+        {label:"I’m too tired to look up. It isn’t personal.", tag:"A DOOR", kind:"door",
+         after:"He is tired, and so are you, and the OK is the whole of the treaty between two tired people."},
+        {label:"I know how long this took you.", tag:"THE UNSEEN KINDNESS", kind:"kind",
+         after:"He doesn’t look up, but the stamp comes down a little more gently. Some kindnesses are invisible except to the person who was waiting for them."}
+      ]
+    },
+    {
+      id:"call", place:"Entry 6 · A house you thought was finished, 3:47 a.m.", title:"The Telephone Call",
+      scene:{a:"The phone rings. A nurse tells you that your father has been given something for the pain and is sleeping now. She says she will call again in the morning if anything changes. You hear your own voice answer: ", w:"OK", b:"."},
+      variants:["OK","네","d’accord","はい","嗯"],
+      ask:"What did your OK mean?",
+      opts:[
+        {label:"Thank you.", tag:"THE SPARED OTHER", kind:"kind",
+         after:"You spent your OK to let her go back to the ward. It was the only word that did not need to be true."},
+        {label:"I’m crying, but not on the phone.", tag:"A MIRROR", kind:"mirror",
+         after:"OK is a small room where you can put your face for a second."},
+        {label:"I’ll be there before it’s light.", tag:"A LITERAL YES", kind:"yes",
+         after:"You said OK and meant a journey. There is a whole night inside those two letters."}
+      ]
+    }
+  ];
+
+  var KINDS = {
+    yes:   {label:"face value",   stamp:"FACE VALUE"},
+    kind:  {label:"kindness",     stamp:"THE SPARED OTHER"},
+    door:  {label:"a door",       stamp:"A DOOR"},
+    mirror:{label:"a mirror",     stamp:"A MIRROR"}
+  };
+
+  var state = { idx:0, choices:[], word:"", finished:false, hashMode:false };
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  // ---------- tiny synthesised stamp sound ----------
+  var soundOn = false, actx = null;
+  function stampSound(freq){
+    if(!soundOn) return;
+    try{
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var t = actx.currentTime;
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(freq||110, t);
+      o.frequency.exponentialRampToValueAtTime(48, t+0.16);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.25, t+0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t+0.22);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+0.24);
+      // small paper noise
+      var len = Math.floor(actx.sampleRate*0.05);
+      var buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+      for(var i=0;i<len;i++){ d[i] = (Math.random()*2-1) * (1-i/len) * 0.08; }
+      var src = actx.createBufferSource(); src.buffer = buf; src.connect(actx.destination); src.start(t+0.02);
+    }catch(e){}
+  }
+
+  function say(msg){ $("live").textContent = msg; }
+
+  // ---------- cover ----------
+  var big = document.querySelector("h1.big");
+  setTimeout(function(){ big.classList.add("meet"); }, 700);
+
+  $("beginBtn").addEventListener("click", function(){
+    state.idx = 0; state.choices = []; state.word = ""; state.finished = false;
+    $("cover").style.display = "none";
+    $("ledger").style.display = "none";
+    $("entry").style.display = "block";
+    $("startOver").style.display = "inline-block";
+    renderEntry();
+    window.scrollTo(0,0);
+  });
+
+  $("soundBtn").addEventListener("click", function(){
+    soundOn = !soundOn;
+    this.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    this.textContent = "sound: " + (soundOn ? "on" : "off");
+    if(soundOn){ try{ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); }catch(e){} stampSound(160); }
+  });
+
+  $("startOver").addEventListener("click", function(){
+    if(confirm("Start the ledger again? Your six readings will be cleared.")){ location.hash = ""; location.reload(); }
+  });
+
+  // ---------- entry rendering ----------
+  function renderEntry(){
+    var e = ENTRIES[state.idx];
+    $("railMid").textContent = "entry " + (state.idx+1) + " of " + ENTRIES.length;
+    $("ePlace").textContent = e.place;
+    $("eTitle").textContent = e.title;
+    var w = document.createElement("button");
+    w.className = "okw"; w.type = "button"; w.textContent = e.scene.w;
+    w.title = "Say it in another language";
+    w.setAttribute("aria-label", e.scene.w + " — tap to hear the same word in other languages");
+    w.addEventListener("click", function(){
+      var v = e.variants; var cur = w.textContent;
+      var i = v.indexOf(cur);
+      w.textContent = v[(i + 1) % v.length];
+      w.animate ? w.animate([{opacity:.3},{opacity:1}],{duration:260}) : null;
+    });
+    var sc = $("eScene"); sc.textContent = "";
+    sc.appendChild(document.createTextNode(e.scene.a));
+    sc.appendChild(w);
+    sc.appendChild(document.createTextNode(e.scene.b));
+
+    var vv = $("eVariants"); vv.textContent = "";
+    vv.appendChild(document.createTextNode("The same word in other mouths — tap one to put it in the sentence: "));
+    e.variants.forEach(function(v){
+      var c = document.createElement("button"); c.className = "chip"; c.type="button"; c.textContent = v;
+      c.addEventListener("click", function(){ w.textContent = v; });
+      vv.appendChild(c);
+    });
+
+    $("eAsk").textContent = e.ask;
+    var box = $("eOpts"); box.textContent = "";
+    e.opts.forEach(function(o, i){
+      var b = document.createElement("button");
+      b.className = "opt"; b.type = "button"; b.setAttribute("data-i", i);
+      var n = document.createElement("span"); n.className = "num"; n.textContent = String(i+1);
+      b.appendChild(n); b.appendChild(document.createTextNode(o.label));
+      b.addEventListener("click", function(){ choose(i); });
+      box.appendChild(b);
+    });
+    $("note").style.display = "none";
+    $("eOpts").style.display = "grid";
+    $("eAsk").style.display = "block";
+    $("eVariants").style.display = "block";
+    say("Entry " + (state.idx+1) + " of " + ENTRIES.length + ": " + e.title + ". " + e.ask);
+  }
+
+  function choose(i){
+    var e = ENTRIES[state.idx], o = e.opts[i];
+    state.choices[state.idx] = i;
+    stampSound(120 + i*18);
+    $("nTag").textContent = o.tag;
+    $("nAfter").textContent = o.after;
+    $("nChosen").textContent = "Your reading: “" + o.label + "”";
+    $("eOpts").style.display = "none";
+    $("eAsk").style.display = "none";
+    $("eVariants").style.display = "none";
+    $("note").style.display = "block";
+    $("note").classList.remove("fade"); void $("note").offsetWidth; $("note").classList.add("fade");
+    $("nextBtn").textContent = (state.idx === ENTRIES.length-1) ? "Close the ledger →" : "Next entry →";
+    $("nextBtn").focus();
+    say(o.tag + ". " + o.after);
+  }
+
+  $("undoBtn").addEventListener("click", function(){
+    $("note").style.display = "none";
+    $("eOpts").style.display = "grid";
+    $("eAsk").style.display = "block";
+    $("eVariants").style.display = "block";
+    var first = $("eOpts").querySelector(".opt"); if(first) first.focus();
+  });
+
+  $("nextBtn").addEventListener("click", function(){
+    if(state.idx < ENTRIES.length-1){ state.idx++; renderEntry(); window.scrollTo(0,0); }
+    else { showLedger(false); }
+  });
+
+  document.addEventListener("keydown", function(ev){
+    if($("entry").style.display !== "block") return;
+    if($("note").style.display === "block") return;
+    if(ev.key === "1" || ev.key === "2" || ev.key === "3"){
+      var i = parseInt(ev.key,10) - 1;
+      var e = ENTRIES[state.idx];
+      if(i < e.opts.length) choose(i);
+    }
+  });
+
+  // ---------- ledger ----------
+  function tallyKinds(){
+    var t = {yes:0, kind:0, door:0, mirror:0};
+    state.choices.forEach(function(ci, idx){ t[ENTRIES[idx].opts[ci].kind]++; });
+    return t;
+  }
+
+  function archetype(t){
+    var order = ["yes","kind","door","mirror"];
+    var top = order.slice().sort(function(a,b){ return t[b]-t[a]; })[0];
+    var second = order.slice().sort(function(a,b){ return t[b]-t[a]; })[1];
+    var name, read;
+    if(top === "yes"){
+      name = "A Literalist of OK";
+      read = "You take people at their word. That is a kind of courage — and a kind of luck: the people in your life have mostly meant it. When they did not, you found out later, and were surprised, and then you learned to hear the second meaning under the first. You have an ear for it now.";
+    } else if(top === "kind"){
+      name = "A Reader of Kindness";
+      read = "You hear OK as a hand held out. Where others hear a shrug you hear the effort it took to say the small word — the woman sparing the surgeon, the clerk sparing you, you sparing the nurse. It is the most generous reading, and the one that is most often right, and the one that can hurt you most when it is not.";
+    } else if(top === "door"){
+      name = "A Keeper of Doors";
+      read = "You hear the click of a closing door. OK is, to you, what people say when they want the conversation to end and have decided to end it politely. This makes you difficult to fool and a little lonely: sometimes a door is only a door, and nobody is hiding behind it.";
+    } else {
+      name = "A Mirror";
+      read = "You read OK the way you would have said it yourself — so the ledger you have been keeping tonight is, in the end, a self-portrait. That is not a mistake. It is the secret of the word: it has no meaning of its own, only the face of the person reading it.";
+    }
+    if(t[second] === t[top]){
+      read = "Tied between " + KINDS[top].label + " and " + KINDS[second].label + ". " + read;
+    } else if(t[second] >= 2){
+      read += " With a second ear for " + KINDS[second].label + " (" + t[second] + " of 6).";
+    }
+    return {name:name, read:read};
+  }
+
+  function encode(){
+    return state.choices.map(function(c){ return String(c+1); }).join("") + (state.word ? "." + encodeURIComponent(state.word) : "");
+  }
+  function loadFromHash(){
+    var h = decodeURIComponent(location.hash.replace(/^#/,""));
+    if(!h) return false;
+    var parts = h.split(".");
+    var c = parts[0];
+    if(!/^[1-3]{6}$/.test(c)) return false;
+    var ch = c.split("").map(function(d){ return parseInt(d,10)-1; });
+    for(var i=0;i<6;i++){ if(ch[i] >= ENTRIES[i].opts.length) return false; }
+    state.choices = ch;
+    state.word = parts[1] ? parts.slice(1).join(".") : "";
+    return true;
+  }
+
+  function showLedger(fromHash){
+    state.finished = true;
+    $("entry").style.display = "none";
+    $("cover").style.display = "none";
+    $("ledger").style.display = "block";
+    $("startOver").style.display = "inline-block";
+    $("railMid").textContent = "the ledger";
+
+    var t = tallyKinds();
+    var a = archetype(t);
+    $("lSub").textContent = fromHash
+      ? "This is a ledger kept somewhere else. It travelled here inside its link."
+      : "Recorded " + new Date().toISOString().slice(0,10) + " · six entries · one word.";
+
+    var body = $("lBody"); body.textContent = "";
+    ENTRIES.forEach(function(e, i){
+      var o = e.opts[state.choices[i]];
+      var tr = document.createElement("tr");
+      var td1 = document.createElement("td"); td1.textContent = e.title;
+      var td2 = document.createElement("td"); td2.textContent = "“" + e.scene.w + "”";
+      var td3 = document.createElement("td"); td3.textContent = o.tag.charAt(0) + o.tag.slice(1).toLowerCase();
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); body.appendChild(tr);
+    });
+
+    $("lTally").innerHTML = "";
+    [["yes","face value"],["kind","kindness"],["door","a door"],["mirror","a mirror"]].forEach(function(k){
+      var d = document.createElement("div");
+      d.innerHTML = "<b>" + t[k[0]] + "</b> " + k[1] + (t[k[0]] === 1 ? "" : "s") + " / 6";
+      $("lTally").appendChild(d);
+    });
+
+    $("lType").innerHTML = "You are <span class='name'>" + a.name + "</span>.";
+    $("lReading").textContent = a.read;
+
+    var inp = $("myword"); inp.value = state.word || "";
+    renderClosing();
+
+    if(state.word){
+      var url = location.href.split("#")[0] + "#" + encode();
+      $("lShare").innerHTML = "This ledger’s link (your six readings travel inside it):<br><code>" + url + "</code>";
+      $("copyBtn").style.display = "inline-block";
+    } else {
+      $("lShare").textContent = "Type your word above — the ledger will print a link that carries your six readings inside it.";
+      $("copyBtn").style.display = "none";
+    }
+    say("The ledger. " + a.name + ". " + a.read);
+    window.scrollTo(0,0);
+  }
+
+  function renderClosing(){
+    var w = (state.word || "").trim();
+    if(w){
+      $("lClosing").innerHTML = "And the word you say when you do not mean yes: “<span class='word'>" + escapeHtml(w) + "</span>”. Say it once for the ledger — it is recorded now, beside everyone else’s.";
+    } else {
+      $("lClosing").textContent = "";
+    }
+  }
+  function escapeHtml(s){ return s.replace(/[&<>"']/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]; }); }
+
+  $("myword").addEventListener("input", function(){
+    state.word = this.value.slice(0,24);
+    renderClosing();
+    var url = location.href.split("#")[0] + "#" + encode();
+    $("lShare").innerHTML = "This ledger’s link (your six readings travel inside it):<br><code>" + url + "</code>";
+    $("copyBtn").style.display = "inline-block";
+    try{ history.replaceState(null, "", "#" + encode()); }catch(e){}
+  });
+
+  $("copyBtn").addEventListener("click", function(){
+    var url = location.href.split("#")[0] + "#" + encode();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ $("copyBtn").textContent = "Copied ✓"; });
+    } else {
+      var ta = document.createElement("textarea"); ta.value = url; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); $("copyBtn").textContent = "Copied ✓"; }catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  $("againBtn").addEventListener("click", function(){
+    location.hash = ""; location.reload();
+  });
+
+  // ---------- boot ----------
+  if(loadFromHash()){
+    showLedger(true);
+  }
+})();
+</script>
+<noscript>
+  <div style="padding:24px;max-width:640px;margin:0 auto;font-family:Georgia,serif">
+    <h1>OK — a two-letter ledger</h1>
+    <p>This is an interactive piece and needs JavaScript. A plain-text edition of all six entries is in the repository file <code>plaintext.md</code>.</p>
+  </div>
+</noscript>
+</body>
+</html>
