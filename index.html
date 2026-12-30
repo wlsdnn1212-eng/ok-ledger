@@ -155,7 +155,7 @@
   <h1 class="big" aria-label="OK"><span class="o">O</span><span class="k">K</span></h1>
   <p class="title-sub">a two-letter ledger</p>
   <div class="intro">
-    <p class="lede">OK. Two letters — a circle and a fork. English claims it; every language has taken it. I grew up hearing it in Korean mouths, 오케이, said while nodding at something already decided. It is the smallest yes we allow each other, and the politest way to say nothing at all.</p>
+    <p class="lede">Say it aloud: OK — two letters, a circle and a fork. English claims it; every language has taken it. I grew up hearing it in Korean mouths, 오케이, said while nodding at something already decided. It is the smallest yes we allow each other, and the politest way to say nothing at all.</p>
     <p>Tonight you will keep a ledger. In each entry somebody says <em>OK</em>. You will decide what it meant. I will write down what you decided — and at the end the ledger will tell you what kind of reader you are.</p>
   </div>
   <button class="btn" id="beginBtn">Open the ledger →</button>
@@ -526,9 +526,9 @@
     });
 
     $("lTally").innerHTML = "";
-    [["yes","face value"],["kind","kindness"],["door","a door"],["mirror","a mirror"]].forEach(function(k){
+    [["yes","face value","face values"],["kind","kindness","kindnesses"],["door","a door","doors"],["mirror","a mirror","mirrors"]].forEach(function(k){
       var d = document.createElement("div");
-      d.innerHTML = "<b>" + t[k[0]] + "</b> " + k[1] + (t[k[0]] === 1 ? "" : "s") + " / 6";
+      d.innerHTML = "<b>" + t[k[0]] + "</b> " + (t[k[0]] === 1 ? k[1] : k[2]) + " / 6";
       $("lTally").appendChild(d);
     });
 
